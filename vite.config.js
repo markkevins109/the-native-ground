@@ -6,6 +6,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
+        products: resolve(__dirname, 'products.html'),
         founders: resolve(__dirname, 'founders-circle.html'),
         birds: resolve(__dirname, 'winged-wonders.html'),
         guardians: resolve(__dirname, 'little-guardians.html'),

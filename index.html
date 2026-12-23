@@ -50,19 +50,19 @@
 <body>
 
     <nav id="navbar">
-        <a href="#" class="logo"></a>
-        <div class="nav-links">
+        <a href="#home" class="logo" aria-label="Home"></a>
+        <div class="nav-links" id="main-navigation">
             <a href="#vision">Vision</a>
             <a href="#strategic">Strategic</a>
             <a href="#platform">Platform</a>
             <a href="#team">Team</a>
             <a href="#contact" class="btn btn-outline nav-btn">Inquiry</a>
         </div>
-        <div class="menu-toggle" id="mobile-menu" style="display: flex;">
+        <button type="button" class="menu-toggle" id="mobile-menu" aria-label="Menu" aria-controls="main-navigation" aria-expanded="false">
             <span style="height: 3px;"></span>
             <span style="height: 3px;"></span>
             <span style="height: 3px;"></span>
-        </div>
+        </button>
     </nav>
 
     <header class="hero" id="home">
@@ -121,7 +121,7 @@
         <div class="section-title-wrap reveal">
             <span class="section-tag text-accent">THE CHALLENGE</span>
             <h2 class="serif text-accent section-h2">From Nature’s Gift to an Ecological Challenge</h2>
-            <p style="max-width: 900px; margin: 0 auto; font-size: 1.25rem; color: rgba(255,255,255,0.85); line-height: 1.9; font-family: 'Cormorant Garamond', serif; font-style: italic;">
+            <p style="max-width: 900px; margin: 0 auto; font-size: 1.25rem; color: rgba(255,255,255,0.85); line-height: 1.9; font-family: var(--font-serif); font-style: italic;">
                 Once celebrated as the legendary “Queen of Spices” that symbolized the pure harmony between humanity and nature, cardamom’s ancient Western Ghats homeland is now facing a severe ecological crisis as declining biodiversity, disappearing native species, and weakening forests threaten to destroy the very balance that sustained it for centuries.
             </p>
         </div>
@@ -130,7 +130,7 @@
             
             <div class="reveal feature-row">
                 <div class="feature-col-title">
-                    <h3 style="color: var(--accent); font-size: 2rem; margin-bottom: 0.5rem; font-family: 'Cormorant Garamond', serif;">
+                    <h3 style="color: var(--accent); font-size: 2rem; margin-bottom: 0.5rem; font-family: var(--font-serif);">
                         Chemical Contamination & Ecological Decline
                     </h3>
                 </div>
@@ -145,7 +145,7 @@
 
             <div class="reveal feature-row">
                 <div class="feature-col-title">
-                    <h3 style="color: var(--accent); font-size: 2rem; margin-bottom: 0.5rem; font-family: 'Cormorant Garamond', serif;">
+                    <h3 style="color: var(--accent); font-size: 2rem; margin-bottom: 0.5rem; font-family: var(--font-serif);">
                         Human Health Concerns
                     </h3>
                 </div>
@@ -171,7 +171,7 @@
 
             <div class="reveal feature-row">
                 <div class="feature-col-title">
-                    <h3 style="color: var(--accent); font-size: 2rem; margin-bottom: 0.5rem; font-family: 'Cormorant Garamond', serif;">
+                    <h3 style="color: var(--accent); font-size: 2rem; margin-bottom: 0.5rem; font-family: var(--font-serif);">
                         A Landscape-Level Impact
                     </h3>
                 </div>
@@ -188,7 +188,7 @@
 
             <div class="reveal feature-row">
                 <div class="feature-col-title">
-                    <h3 style="color: var(--accent); font-size: 2rem; margin-bottom: 0.5rem; font-family: 'Cormorant Garamond', serif;">
+                    <h3 style="color: var(--accent); font-size: 2rem; margin-bottom: 0.5rem; font-family: var(--font-serif);">
                         Economic & Global Trade Risks
                     </h3>
                 </div>
@@ -206,7 +206,7 @@
         </div>
 
         <div class="reveal" style="text-align: center; margin-top: 6rem; padding: 4rem 2rem; border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); background: linear-gradient(90deg, transparent, rgba(217, 160, 91, 0.03), transparent); max-width: 1000px; margin-left: auto; margin-right: auto; width: 100%;">
-            <p style="color: var(--accent); font-size: clamp(1.2rem, 2.5vw, 1.6rem); font-family: 'Cormorant Garamond', serif; font-style: italic; max-width: 900px; margin: 0 auto; line-height: 1.7;">
+            <p style="color: var(--accent); font-size: clamp(1.2rem, 2.5vw, 1.6rem); font-family: var(--font-serif); font-style: italic; max-width: 900px; margin: 0 auto; line-height: 1.7;">
                 The indiscriminate use of chemical pesticides and fertilizers is Rapidly Weakening Forest Cover and Biodiversity, Destroying Key Pollinators, and causes Severe Disruption of Soil Microorganisms.
             </p>
         </div>
@@ -224,7 +224,7 @@
             
             <div class="reveal feature-row">
                 <div class="feature-col-title">
-                    <h3 style="color: var(--accent); font-size: 1.8rem; margin-bottom: 0.5rem; font-family: 'Cormorant Garamond', serif;">
+                    <h3 style="color: var(--accent); font-size: 1.8rem; margin-bottom: 0.5rem; font-family: var(--font-serif);">
                         The Native Ground Model
                     </h3>
                 </div>
@@ -237,7 +237,7 @@
 
             <div class="reveal feature-row">
                 <div class="feature-col-title">
-                    <h3 style="color: var(--accent); font-size: 1.8rem; margin-bottom: 0.5rem; font-family: 'Cormorant Garamond', serif;">
+                    <h3 style="color: var(--accent); font-size: 1.8rem; margin-bottom: 0.5rem; font-family: var(--font-serif);">
                         The 20-Acre Living Laboratory
                     </h3>
                 </div>
@@ -250,7 +250,7 @@
 
             <div class="reveal feature-row">
                 <div class="feature-col-title">
-                    <h3 style="color: var(--accent); font-size: 1.8rem; margin-bottom: 0.5rem; font-family: 'Cormorant Garamond', serif;">
+                    <h3 style="color: var(--accent); font-size: 1.8rem; margin-bottom: 0.5rem; font-family: var(--font-serif);">
                         Measuring Biodiversity Recovery
                     </h3>
                 </div>
@@ -275,7 +275,7 @@
 
             <div class="reveal feature-row">
                 <div class="feature-col-title">
-                    <h3 style="color: var(--accent); font-size: 1.8rem; margin-bottom: 0.5rem; font-family: 'Cormorant Garamond', serif;">
+                    <h3 style="color: var(--accent); font-size: 1.8rem; margin-bottom: 0.5rem; font-family: var(--font-serif);">
                         Research & Knowledge
                     </h3>
                 </div>
@@ -290,7 +290,7 @@
 
             <div class="reveal feature-row">
                 <div class="feature-col-title">
-                    <h3 style="color: var(--accent); font-size: 1.8rem; margin-bottom: 0.5rem; font-family: 'Cormorant Garamond', serif;">
+                    <h3 style="color: var(--accent); font-size: 1.8rem; margin-bottom: 0.5rem; font-family: var(--font-serif);">
                         Join the Native Ground Community
                     </h3>
                 </div>
@@ -305,7 +305,7 @@
 
             <div class="reveal feature-row">
                 <div class="feature-col-title">
-                    <h3 style="color: var(--accent); font-size: 1.8rem; margin-bottom: 0.5rem; font-family: 'Cormorant Garamond', serif;">
+                    <h3 style="color: var(--accent); font-size: 1.8rem; margin-bottom: 0.5rem; font-family: var(--font-serif);">
                         Partnerships & Sponsorships
                     </h3>
                 </div>
@@ -318,7 +318,7 @@
 
             <div class="reveal feature-row">
                 <div class="feature-col-title">
-                    <h3 style="color: var(--accent); font-size: 1.8rem; margin-bottom: 0.5rem; font-family: 'Cormorant Garamond', serif;">
+                    <h3 style="color: var(--accent); font-size: 1.8rem; margin-bottom: 0.5rem; font-family: var(--font-serif);">
                         Scale Kerala and beyond
                     </h3>
                 </div>
@@ -331,7 +331,7 @@
 
             <div class="reveal feature-row">
                 <div class="feature-col-title">
-                    <h3 style="color: var(--accent); font-size: 1.8rem; margin-bottom: 0.5rem; font-family: 'Cormorant Garamond', serif;">
+                    <h3 style="color: var(--accent); font-size: 1.8rem; margin-bottom: 0.5rem; font-family: var(--font-serif);">
                         100% transparent Updates & Results
                     </h3>
                 </div>
@@ -396,7 +396,7 @@
 
             <div class="reveal feature-row">
                 <div class="feature-col-title">
-                    <h3 style="color: var(--accent); font-size: 2.2rem; margin-bottom: 1rem; font-family: 'Cormorant Garamond', serif;">
+                    <h3 style="color: var(--accent); font-size: 2.2rem; margin-bottom: 1rem; font-family: var(--font-serif);">
                         Professional Ecological Studies & Landscape Intelligence</h3>
                 </div>
                 <div class="feature-col-desc">
@@ -406,7 +406,7 @@
 
             <div class="reveal feature-row">
                 <div class="feature-col-title">
-                    <h3 style="color: var(--accent); font-size: 2.2rem; margin-bottom: 1rem; font-family: 'Cormorant Garamond', serif;">
+                    <h3 style="color: var(--accent); font-size: 2.2rem; margin-bottom: 1rem; font-family: var(--font-serif);">
                         Native & Rare Plant Nursery</h3>
                 </div>
                 <div class="feature-col-desc">
@@ -460,7 +460,7 @@
         <div style="display: flex; flex-direction: column; gap: 0; max-width: 1000px; margin: 0 auto; border-top: 1px solid rgba(255,255,255,0.1);">
             <div class="reveal feature-row">
                 <div class="feature-col-title">
-                    <h3 style="color: var(--accent); font-size: 2.2rem; margin-bottom: 1rem; font-family: 'Cormorant Garamond', serif;">
+                    <h3 style="color: var(--accent); font-size: 2.2rem; margin-bottom: 1rem; font-family: var(--font-serif);">
                         Phase 1: Foundation
                     </h3>
                 </div>
@@ -471,7 +471,7 @@
 
             <div class="reveal feature-row">
                 <div class="feature-col-title">
-                    <h3 style="color: var(--accent); font-size: 2.2rem; margin-bottom: 1rem; font-family: 'Cormorant Garamond', serif;">
+                    <h3 style="color: var(--accent); font-size: 2.2rem; margin-bottom: 1rem; font-family: var(--font-serif);">
                         Phase 2: Advanced Ecological Monitoring
                     </h3>
                 </div>
@@ -482,7 +482,7 @@
 
             <div class="reveal feature-row">
                 <div class="feature-col-title">
-                    <h3 style="color: var(--accent); font-size: 2.2rem; margin-bottom: 1rem; font-family: 'Cormorant Garamond', serif;">
+                    <h3 style="color: var(--accent); font-size: 2.2rem; margin-bottom: 1rem; font-family: var(--font-serif);">
                         Phase 3: AI-Enabled Intelligence
                     </h3>
                 </div>
@@ -703,7 +703,7 @@
                         <span
                             style="display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: var(--accent); margin-bottom: 0.5rem;">Standard</span>
                         <strong
-                            style="font-family: 'Cormorant Garamond', serif; font-size: clamp(1.2rem, 3vw, 1.5rem); color: white;">Verra
+                            style="font-family: var(--font-serif); font-size: clamp(1.2rem, 3vw, 1.5rem); color: white;">Verra
                             / Gold</strong>
                     </div>
                     <div
@@ -711,7 +711,7 @@
                         <span
                             style="display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: var(--accent); margin-bottom: 0.5rem;">Market</span>
                         <strong
-                            style="font-family: 'Cormorant Garamond', serif; font-size: clamp(1.2rem, 3vw, 1.5rem); color: white;">VCM
+                            style="font-family: var(--font-serif); font-size: clamp(1.2rem, 3vw, 1.5rem); color: white;">VCM
                             & CCTS</strong>
                     </div>
                 </div>
@@ -808,7 +808,7 @@
             </div>
 
             <div class="reveal">
-                <h3 style="color: var(--accent); font-size: 2rem; margin-bottom: 2rem; font-family: 'Cormorant Garamond', serif;">The community will share:</h3>
+                <h3 style="color: var(--accent); font-size: 2rem; margin-bottom: 2rem; font-family: var(--font-serif);">The community will share:</h3>
                 
                 <div class="community-accordion" style="margin-bottom: 2.5rem; padding: 2rem; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 4px;">
                     <div class="community-accordion-header">
@@ -864,7 +864,7 @@
     <footer id="contact">
         <div class="footer-grid">
             <div>
-                <a href="#" class="footer-logo">NATIVE GROUND</a>
+                <a href="#home" class="footer-logo">NATIVE GROUND</a>
                 <p style="color: rgba(255,255,255,0.5); line-height: 2;">A living ecological restoration initiative on
                     the slopes of Vellarimala, dedicated to rebuilding biodiversity, protecting fragile mountain
                     ecosystems, and demonstrating that agriculture and nature can coexist in harmony.</p>
@@ -883,9 +883,9 @@
                     <strong>George Cheriyan</strong><br>
                     NATIVE GROUND<br>
                     <a href="https://www.nativeground.in"
-                        style="color: var(--accent); text-decoration: none;">www.nativeground.in</a><br>
+                        style="color: var(--accent); text-decoration: none;" translate="no">www.nativeground.in</a><br>
                     Email: <a href="mailto:nativegrnd@gmail.com"
-                        style="color: var(--accent); text-decoration: none;">nativegrnd@gmail.com</a><br>
+                        style="color: var(--accent); text-decoration: none;" translate="no">nativegrnd@gmail.com</a><br>
                     Mob: +91 9449833927
                 </p>
             </div>
@@ -899,7 +899,7 @@
     <!-- Join Community Modal -->
     <div id="join-community-modal" class="modal-overlay">
         <div class="modal-card">
-            <button class="modal-close-btn" id="close-modal-btn">&times;</button>
+            <button class="modal-close-btn" id="close-modal-btn" aria-label="Close">&times;</button>
             
             <div class="modal-header">
                 <span class="section-tag" style="margin-bottom: 0.5rem; font-size: 0.75rem;">Get Involved</span>

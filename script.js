@@ -1,3 +1,5 @@
+import { translate } from './language.js';
+
 document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('load', () => {
         // Trigger Hero Content Animations
@@ -71,10 +73,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const mobileMenu = document.getElementById('mobile-menu');
     const navLinks = document.querySelector('.nav-links');
 
+    function setMenuOpen(open) {
+        mobileMenu.classList.toggle('active', open);
+        navLinks.classList.toggle('active', open);
+        mobileMenu.setAttribute('aria-expanded', String(open));
+    }
+
     if (mobileMenu) {
         mobileMenu.addEventListener('click', () => {
-            mobileMenu.classList.toggle('active');
-            navLinks.classList.toggle('active');
+            setMenuOpen(!mobileMenu.classList.contains('active'));
         });
     }
 
@@ -82,8 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.nav-links a').forEach(link => {
         link.addEventListener('click', () => {
             if (mobileMenu && mobileMenu.classList.contains('active')) {
-                mobileMenu.classList.remove('active');
-                navLinks.classList.remove('active');
+                setMenuOpen(false);
             }
         });
     });
@@ -169,6 +175,26 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (joinForm) {
+        joinForm.addEventListener('invalid', event => {
+            if (document.documentElement.lang !== 'ml') return;
+            const field = event.target;
+            const { typeMismatch, valueMissing } = field.validity;
+            if (typeMismatch) {
+                field.setCustomValidity(translate('Please enter a valid email address.'));
+            } else if (valueMissing) {
+                const message = field.tagName === 'SELECT' ? 'Please select an option.' : 'Please fill out this field.';
+                field.setCustomValidity(translate(message));
+            }
+        }, true);
+
+        const clearValidation = () => {
+            for (const field of joinForm.querySelectorAll('input, select')) field.setCustomValidity('');
+        };
+        joinForm.addEventListener('input', event => event.target.setCustomValidity(''));
+        joinForm.addEventListener('change', event => event.target.setCustomValidity(''));
+        joinForm.addEventListener('reset', clearValidation);
+        document.addEventListener('nativeground:languagechange', clearValidation);
+
         joinForm.addEventListener('submit', (e) => {
             e.preventDefault();
 

@@ -1,6 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+@import '@fontsource-variable/noto-sans-malayalam';
 
 :root {
+    --font-sans: 'Inter', sans-serif;
+    --font-serif: 'Cormorant Garamond', serif;
     --primary: #0A110D;
     --primary-light: #16241A;
     --accent: #D9A05B;
@@ -29,7 +32,7 @@ html {
 }
 
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
     color: var(--text);
     background-color: var(--surface);
     line-height: 1.8;
@@ -54,8 +57,21 @@ body::before {
     z-index: 9999;
 }
 
+html[lang="ml"] {
+    --font-sans: 'Noto Sans Malayalam Variable', 'Inter', sans-serif;
+    --font-serif: var(--font-sans);
+}
+
+html[lang="ml"] :where(.logo, .footer-logo, .hero-title, .hero-subtitle, .section-tag, .nav-links a, .btn, .stat-card span, .profile-header p) {
+    letter-spacing: normal;
+}
+
+html[lang="ml"] .hero-title {
+    text-indent: 0;
+}
+
 h1, h2, h3, .serif {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--font-serif);
     font-weight: 500;
 }
 
@@ -78,8 +94,65 @@ nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: clamp(0.4rem, 2vw, 1.2rem);
     z-index: 1000;
     transition: var(--transition);
+}
+
+.language-switcher {
+    display: inline-flex;
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+    padding: 0.15rem;
+    gap: 0.1rem;
+    border: 1px solid var(--accent-muted);
+    border-radius: 5px;
+    background: var(--primary);
+    z-index: 1001;
+}
+
+.language-switcher button {
+    padding: 0.35rem 0.5rem;
+    border: 0;
+    border-radius: 3px;
+    background: transparent;
+    color: var(--white);
+    font: 600 0.75rem / 1.4 var(--font-sans);
+    cursor: pointer;
+}
+
+.language-switcher button[lang="ml"] {
+    font-family: 'Noto Sans Malayalam Variable', sans-serif;
+}
+
+.language-switcher button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--primary);
+}
+
+.language-switcher button:focus-visible {
+    outline: 2px solid var(--white);
+    outline-offset: 1px;
+}
+
+@media (max-width: 480px) {
+    .admin-navbar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.35rem 0.6rem;
+        padding-block: 0.65rem;
+    }
+
+    .admin-navbar .nav-links {
+        grid-row: 2;
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+    }
+
+    .admin-navbar .nav-links a {
+        padding: 0;
+        font-size: 0.75rem;
+    }
 }
 
 nav.scrolled {
@@ -91,7 +164,7 @@ nav.scrolled {
 }
 
 .logo {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--font-serif);
     font-size: 1.5rem;
     font-weight: 500;
     color: var(--white);
@@ -156,6 +229,9 @@ nav.scrolled {
     display: flex;
     flex-direction: column;
     gap: 6px;
+    border: 0;
+    padding: 0.25rem 0;
+    background: transparent;
     cursor: pointer;
     z-index: 1001;
 }
@@ -405,7 +481,7 @@ section > div {
     display: block;
     margin-bottom: 1.2rem;
     line-height: 1;
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--font-serif);
 }
 
 /* --- Membership Tiers --- */
@@ -543,7 +619,7 @@ footer > div {
 }
 
 .footer-logo {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--font-serif);
     font-size: 2rem;
     color: var(--white);
     margin-bottom: 2rem;
@@ -594,7 +670,7 @@ footer > div {
 .text-accent { color: var(--accent) !important; }
 .text-white { color: var(--white) !important; }
 .text-muted-white { color: rgba(255, 255, 255, 0.7) !important; }
-.font-serif { font-family: 'Cormorant Garamond', serif !important; }
+.font-serif { font-family: var(--font-serif) !important; }
 .font-italic { font-style: italic !important; }
 
 .section-h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); text-transform: uppercase; letter-spacing: 1px; }
@@ -702,7 +778,7 @@ footer > div {
     flex-shrink: 0;
     margin-top: 0.25rem;
     user-select: none;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
 }
 .feature-row.accordion-open .accordion-toggle {
     background: rgba(225, 193, 110, 0.15);
@@ -784,7 +860,7 @@ footer > div {
 .parallax-content h2 {
     font-size: clamp(2.5rem, 5vw, 4rem);
     margin-bottom: 1.5rem;
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--font-serif);
     letter-spacing: 2px;
 }
 .parallax-content p {
@@ -847,7 +923,7 @@ footer > div {
     color: var(--accent);
     margin: 0;
     border-top: 1px solid rgba(255, 255, 255, 0.05);
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--font-serif);
     font-style: italic;
     background: transparent;
     transition: color 0.3s ease;
@@ -1139,7 +1215,7 @@ footer > div {
     border: 1px solid rgba(217, 160, 91, 0.3);
     padding: 0.9rem 1.2rem;
     color: #ffffff !important;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.95rem;
     border-radius: 4px;
     transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;

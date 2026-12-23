@@ -10,5 +10,8 @@
   },
   "devDependencies": {
     "vite": "^5.0.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans-malayalam": "^5.3.1"
   }
 }

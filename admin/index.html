@@ -116,7 +116,7 @@
 
         .stat-card strong {
             font-size: 2.5rem;
-            font-family: 'Cormorant Garamond', serif;
+            font-family: var(--font-serif);
             color: var(--white);
         }
 
@@ -274,7 +274,7 @@
 <body>
 
     <!-- Back Navigation -->
-    <nav style="background: rgba(5, 8, 6, 0.95); padding: 1.2rem 6%;">
+    <nav class="admin-navbar" style="background: rgba(5, 8, 6, 0.95);">
         <a href="../index.html" class="logo">NATIVE GROUND</a>
         <div class="nav-links" style="display: flex; flex-direction: row; position: static; height: auto; background: transparent; width: auto; gap: 1.5rem;">
             <a href="../index.html#community">Return to Site</a>
@@ -288,7 +288,7 @@
             <h2 class="serif text-accent" style="font-size: 2.2rem; margin-bottom: 0.5rem;">Admin Login</h2>
             <p style="color: rgba(255,255,255,0.6); font-size: 0.9rem;">Enter the administrative password to manage community submissions.</p>
             
-            <input type="password" id="passcode-input" placeholder="••••••••" autocomplete="current-password">
+            <input type="password" id="passcode-input" aria-label="Passcode" placeholder="••••••••" autocomplete="current-password">
             <div class="error-msg" id="login-error">Incorrect passcode. Please try again.</div>
             
             <button class="btn" id="login-submit-btn" style="width: 100%; padding: 1.1rem; border-radius: 4px;">Verify Passcode</button>
@@ -366,223 +366,6 @@
 
     </div>
 
-    <!-- Script Handling -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const authArea = document.getElementById('auth-area');
-            const dashboardArea = document.getElementById('dashboard-area');
-            const passcodeField = document.getElementById('passcode-input');
-            const loginBtn = document.getElementById('login-submit-btn');
-            const loginError = document.getElementById('login-error');
-
-            const totalStatVal = document.getElementById('stat-total');
-            const volunteerStatVal = document.getElementById('stat-volunteers');
-            const partnerStatVal = document.getElementById('stat-partners');
-            const financialStatVal = document.getElementById('stat-financial');
-
-            const rowsContainer = document.getElementById('signup-rows');
-            const searchField = document.getElementById('filter-search');
-            const roleField = document.getElementById('filter-role');
-
-            const exportBtn = document.getElementById('btn-export-excel');
-            const clearBtn = document.getElementById('btn-clear-all');
-
-            // --- Authentication Security ---
-            const CORRECT_PASSCODE = 'nativeground2026';
-
-            const attemptLogin = () => {
-                const enteredVal = passcodeField.value.trim();
-                if (enteredVal === CORRECT_PASSCODE) {
-                    // Auth success
-                    sessionStorage.setItem('ng_admin_authenticated', 'true');
-                    showDashboard();
-                } else {
-                    // Auth failure
-                    loginError.style.display = 'block';
-                    passcodeField.value = '';
-                    passcodeField.focus();
-                }
-            };
-
-            loginBtn.addEventListener('click', attemptLogin);
-            passcodeField.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
-                    attemptLogin();
-                }
-            });
-
-            // Auto auth check
-            if (sessionStorage.getItem('ng_admin_authenticated') === 'true') {
-                showDashboard();
-            }
-
-            function showDashboard() {
-                authArea.style.display = 'none';
-                dashboardArea.style.display = 'block';
-                renderDashboard();
-            }
-
-            // --- Load and Render Data ---
-            let signupData = [];
-
-            function loadData() {
-                signupData = JSON.parse(localStorage.getItem('nativeground_signups') || '[]');
-                // Sort by date/id descending (newest first)
-                signupData.sort((a, b) => b.id - a.id);
-            }
-
-            function renderDashboard() {
-                loadData();
-                calculateStats();
-                applyFilters();
-            }
-
-            function calculateStats() {
-                totalStatVal.textContent = signupData.length;
-                volunteerStatVal.textContent = signupData.filter(d => d.role === 'Become a Volunteer').length;
-                partnerStatVal.textContent = signupData.filter(d => d.role === 'Partner with Native Ground').length;
-                financialStatVal.textContent = signupData.filter(d => d.role === 'Offer financial support').length;
-            }
-
-            function applyFilters() {
-                const searchVal = searchField.value.toLowerCase().trim();
-                const selectedRole = roleField.value;
-
-                const filtered = signupData.filter(d => {
-                    const matchesSearch = 
-                        !searchVal || 
-                        d.name.toLowerCase().includes(searchVal) ||
-                        d.email.toLowerCase().includes(searchVal) ||
-                        d.mobile.toLowerCase().includes(searchVal) ||
-                        d.city.toLowerCase().includes(searchVal) ||
-                        d.district.toLowerCase().includes(searchVal) ||
-                        d.state.toLowerCase().includes(searchVal) ||
-                        d.country.toLowerCase().includes(searchVal);
-
-                    const matchesRole = !selectedRole || d.role === selectedRole;
-
-                    return matchesSearch && matchesRole;
-                });
-
-                renderRows(filtered);
-            }
-
-            function renderRows(data) {
-                rowsContainer.innerHTML = '';
-                
-                if (data.length === 0) {
-                    rowsContainer.innerHTML = `
-                        <tr>
-                            <td colspan="7" class="no-data">No signup entries found matching the filter parameters.</td>
-                        </tr>
-                    `;
-                    return;
-                }
-
-                data.forEach(item => {
-                    const tr = document.createElement('tr');
-                    
-                    let roleBadge = '';
-                    if (item.role === 'Become a Volunteer') {
-                        roleBadge = `<span class="badge badge-volunteer">Volunteer</span>`;
-                    } else if (item.role === 'Partner with Native Ground') {
-                        roleBadge = `<span class="badge badge-partner">Partner</span>`;
-                    } else {
-                        roleBadge = `<span class="badge badge-finance">Finance Support</span>`;
-                    }
-
-                    tr.innerHTML = `
-                        <td style="font-weight: 600; color: var(--white);">${escapeHTML(item.name)}</td>
-                        <td>${escapeHTML(item.mobile)}</td>
-                        <td><a href="mailto:${escapeHTML(item.email)}" style="color: var(--accent); text-decoration: none;">${escapeHTML(item.email)}</a></td>
-                        <td>${roleBadge}</td>
-                        <td>${escapeHTML(item.city)}, ${escapeHTML(item.district)}, ${escapeHTML(item.state)}, ${escapeHTML(item.country)}</td>
-                        <td style="font-size: 0.85rem; opacity: 0.75;">${escapeHTML(item.date)}</td>
-                        <td style="text-align: center;">
-                            <button class="btn-delete" data-id="${item.id}">Delete</button>
-                        </td>
-                    `;
-                    
-                    rowsContainer.appendChild(tr);
-                });
-
-                // Attach delete listeners
-                document.querySelectorAll('.btn-delete').forEach(btn => {
-                    btn.addEventListener('click', (e) => {
-                        const targetId = parseInt(e.target.getAttribute('data-id'));
-                        if (confirm('Are you sure you want to delete this applicant record?')) {
-                            deleteRecord(targetId);
-                        }
-                    });
-                });
-            }
-
-            function deleteRecord(id) {
-                let localData = JSON.parse(localStorage.getItem('nativeground_signups') || '[]');
-                localData = localData.filter(d => d.id !== id);
-                localStorage.setItem('nativeground_signups', JSON.stringify(localData));
-                renderDashboard();
-            }
-
-            // --- Reset Database ---
-            clearBtn.addEventListener('click', () => {
-                if (confirm('CRITICAL WARNING: This will permanently wipe all local applicant signups from this browser. This action cannot be undone. Do you wish to proceed?')) {
-                    localStorage.removeItem('nativeground_signups');
-                    renderDashboard();
-                }
-            });
-
-            // --- Filters and Search Triggers ---
-            searchField.addEventListener('input', applyFilters);
-            roleField.addEventListener('change', applyFilters);
-
-            // --- Export to Excel (CSV) ---
-            exportBtn.addEventListener('click', () => {
-                if (signupData.length === 0) {
-                    alert('There is no applicant data available to export.');
-                    return;
-                }
-
-                // Construct CSV format
-                const headers = ['Submission Date', 'Full Name', 'Mobile Number', 'Email Address', 'Selected Role/Tier', 'Village/City', 'District', 'State', 'Country'];
-                const csvRows = [headers.join(',')];
-
-                signupData.forEach(item => {
-                    const row = [
-                        item.date,
-                        item.name,
-                        item.mobile,
-                        item.email,
-                        item.role,
-                        item.city,
-                        item.district,
-                        item.state,
-                        item.country
-                    ].map(val => `"${val.replace(/"/g, '""')}"`); // Escape quotes and wrap in quotes
-                    
-                    csvRows.push(row.join(','));
-                });
-
-                const csvContent = "data:text/csv;charset=utf-8,\uFEFF" + csvRows.join('\n');
-                const encodedUri = encodeURI(csvContent);
-                const downloadLink = document.createElement('a');
-                
-                downloadLink.setAttribute('href', encodedUri);
-                downloadLink.setAttribute('download', `Native_Ground_Community_Signups_${new Date().toISOString().slice(0,10)}.csv`);
-                document.body.appendChild(downloadLink);
-                downloadLink.click();
-                document.body.removeChild(downloadLink);
-            });
-
-            function escapeHTML(str) {
-                if (!str) return '';
-                return str.replace(/&/g, '&amp;')
-                          .replace(/</g, '&lt;')
-                          .replace(/>/g, '&gt;')
-                          .replace(/"/g, '&quot;')
-                          .replace(/'/g, '&#039;');
-            }
-        });
-    </script>
+    <script type="module" src="../admin.js"></script>
 </body>
 </html>
